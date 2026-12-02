@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"strings"
 	"sync"
 	"syscall"
@@ -118,6 +119,7 @@ func write(inputfile, outputfile string, liveReload bool) {
 	err = tmpl.Execute(f, map[string]any{
 		"Content":    template.HTML(html),
 		"LiveReload": liveReload,
+		"Title":      filepath.Base(inputfile),
 	})
 	if err != nil {
 		log.Fatal(err.Error())
